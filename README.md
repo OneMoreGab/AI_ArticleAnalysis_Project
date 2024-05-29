@@ -7,36 +7,29 @@ This project is a Document Analysis Tool that analyzes the frequency of words in
 
 The project is structured as follows:
 
-Controller
-----------
-MyController.py
-main.py
+### Controller
+- `MyController.py`
 
-Model
------
-AIAnalysis.py
-ArticleAnalyzer.py
-config.py
+### Model
+- `AIAnalysis.py`
+- `ArticleAnalyzer.py`
+- `Config.py`
 
-View
-----
-view.py
+### View
+- `view.py`
 
-Global System Calls
--------------------
-Logger.py
-my_logger.py
+### Global System Calls
+- `Logger.py`
+- `my_logger.py`
 
-Tests
------
-tests/test_ai_analysis.py
-tests/test_article_analyzer.py
+### Tests
+- `tests/test_ai_analysis.py`
+- `tests/test_article_analyzer.py`
 
-Data
-----
-tests/demo_article.txt
-tests/demo_words_3000.txt
-tests/demo_words_ignore.txt
+### Data
+- `tests/demo_article.txt`
+- `tests/demo_words_3000.txt`
+- `tests/demo_words_ignore.txt`
 
 ## How to Run the Project
 
