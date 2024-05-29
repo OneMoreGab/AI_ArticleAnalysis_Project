@@ -57,5 +57,5 @@ class AnalysisThread(QThread):
 if __name__ == '__main__':
     ai_analysis = AIAnalysis()
     prompt = "The article is about"
-    analysis_result = ai_analysis.summary_article("article.txt")
+    analysis_result = ai_analysis.summary_article("demo_article.txt")
     print(analysis_result)
