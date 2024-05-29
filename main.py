@@ -2,7 +2,7 @@
 import sys
 from PySide6.QtWidgets import QApplication
 from my_logger import logger
-from config import GlobalConfig
+from Config import GlobalConfig
 from view import MyView
 from MyController import MyController
 

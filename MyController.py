@@ -2,14 +2,14 @@
 import os
 import time
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap, Qt, QPalette, QTextCursor
 from PySide6.QtWidgets import (QFileDialog,
                                QMessageBox, QProgressDialog)
 
-from ArticleAnalyzer import ArticleAnalyzer
 from AIAnalysis import AIAnalysis, AnalysisThread
+from ArticleAnalyzer import ArticleAnalyzer
 from my_logger import logger
-
 
 
 class MyController:
@@ -87,26 +87,33 @@ class MyController:
             QMessageBox.critical(self.view, "Error", "The report does not exist.")
         logger.info("Open report button clicked")
 
-    def on_ai_analysis(self):
-        """ Handle the AI analysis button click. """
-        # clean the image view
-        self.view.image_label.clear()
-        self.view.log_view.clear()
-        # set the font color to yellow
-        palette = self.view.log_view.palette()
-        palette.setColor(QPalette.Text, Qt.yellow)
-        self.view.log_view.setPalette(palette)
-
-        self.view.log_view.setPlainText("AI analysis is not implemented yet.")
-        self.view.log_view.raise_()
-
     def analyze_key_words(self, frequency_analysis_result):
-        # Here you can use AI to analyze the key words and words to remember
+        # Here you can use AI to analyze the keywords and words to remember
         # This is just a placeholder for the actual AI analysis code
         key_words = [word for word, frequency in frequency_analysis_result.items() if frequency > 10]
         words_to_remember = [word for word, frequency in frequency_analysis_result.items() if frequency > 5]
 
         return key_words, words_to_remember
+
+    def set_progress(self, total_time):
+
+        # Create a QProgressDialog instance
+        progress = QProgressDialog("Analyzing...", None, 0, 100, self.view)
+        progress.setWindowModality(Qt.WindowModal)
+
+        # Simulate progress
+        for i in range(101):
+            progress.setValue(i)
+
+            # Break if the cancel button was clicked
+            if progress.wasCanceled():
+                break
+
+            # Delay to simulate long-running task
+            time.sleep(total_time/ 100)
+
+        # Close the progress dialog
+        progress.close()
 
     def on_ai_analysis(self):
         """ Handle the AI analysis button click. """
@@ -126,6 +133,8 @@ class MyController:
         self.analysis_thread = AnalysisThread(ai_analysis, self.view.txt_article.text())
         self.analysis_thread.analysis_done.connect(self.on_analysis_done)
         self.analysis_thread.start()
+
+        self.set_progress(15)
 
     def on_analysis_done(self, analysis_result):
         self.view.log_view.setPlainText(analysis_result)

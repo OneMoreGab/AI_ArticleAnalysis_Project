@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (QWidget, QLabel, QLineEdit, QPushButton, QGridLay
                                QMessageBox, QTextEdit)
 from PySide6.QtGui import QPixmap, Qt, QBrush, QPalette, QTextDocument, QTextCursor, QTextBlockFormat
 from MyController import MyController
-from config import GlobalConfig
+from Config import GlobalConfig
 
 class DragDropLineEdit(QLineEdit):
     """ A custom QLineEdit that accepts drag and drop events."""
