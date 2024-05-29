@@ -128,9 +128,9 @@ class ArticleAnalyzer:
 
 
 if __name__ == "__main__":
-    article_path = 'demo_article.txt'
-    words_3000_path = 'demo_words_3000.txt'
-    words_truncate_path = 'demo_words_ignore.txt'
+    article_path = 'tests/demo_article.txt'
+    words_3000_path = 'tests/demo_words_3000.txt'
+    words_truncate_path = 'tests/demo_words_ignore.txt'
     analyzer = ArticleAnalyzer(article_path, words_3000_path, words_truncate_path)
     analyzer.analyze()
     print(f"Word cloud image saved to: {analyzer.get_image_path()}")
