@@ -1,0 +1,69 @@
+# readme-kit spec · colours from the app's Qt stylesheet in main.py: button navy #000066 + the yellow
+# "Start Analysis" button (#FFFF00, deepened to #d39e00 so small text stays readable on white)
+name: Document Analysis Tool
+kicker: Desktop app · PySide6 · NLTK · word cloud
+glyph: "DA"
+tagline: Pick an English article and get its word list, a word cloud and an Excel report that marks which words are in your study list.
+tags: [lemmatised word counts, your own word list, word cloud, Excel report, optional GPT-2 summary]
+colors:
+  primary: "#000066"
+  accent: "#d39e00"
+
+architecture:
+  title: Model, view, controller, plus one optional AI helper
+  columns:
+    - title: Your files
+      arrow: chosen in
+      items:
+        - {name: Article .txt, note: "The text you want to study"}
+        - {name: Corpus .txt, note: "Your word list, e.g. 3,000 core words"}
+        - {name: Ignore .txt, note: "Words to skip: a, about, the…"}
+    - title: View + controller
+      arrow: run
+      items:
+        - {name: view.py, note: "The window: three file boxes, four buttons", highlight: true}
+        - {name: MyController.py, note: "What each button does"}
+    - title: Model
+      arrow: write
+      items:
+        - {name: ArticleAnalyzer.py, note: "NLTK: split, tag, lemmatise, count", highlight: true}
+        - {name: AIAnalysis.py, note: "GPT-2 writes on from the first 5 sentences"}
+    - title: Output
+      items:
+        - {name: Word cloud .png, note: "Shown in the window", highlight: true}
+        - {name: Excel .xlsx, note: "Word, count, forms, in your list?"}
+  caption: Both files land in a result/ folder next to the article, named with the date and time.
+
+flow:
+  title: One analysis, start to finish
+  steps:
+    - {title: Pick files, text: "Article, corpus and ignore list. Drag and drop works."}
+    - {title: Start, text: "Press the yellow Start Analysis button."}
+    - {title: Tokenise, text: "NLTK splits words and tags each one: noun, verb…"}
+    - {title: Lemmatise, text: "students → student, challenging → challenge."}
+    - {title: Count, text: "Skip ignored words; mark words in your corpus."}
+    - {title: Show, text: "Word cloud in the window, Excel report in result/."}
+
+stats:
+  title: One run on the demo article
+  tiles:
+    - {value: "330", label: "different words (lemmas) counted"}
+    - {value: "230", label: "of them in the 3,000-word list"}
+    - {value: "2,997", label: "words in the demo corpus file"}
+    - {value: "2.9 s", label: "analysis time, NLTK data cached"}
+  bars_title: "Most frequent words in the demo article"
+  bars:
+    - {label: "online", value: 37, highlight: true}
+    - {label: "student", value: 19}
+    - {label: "learning", value: 19}
+    - {label: "education", value: 17}
+    - {label: "teacher", value: 11}
+    - {label: "opportunity", value: 10}
+  source: "ArticleAnalyzer.py run on tests/demo_*.txt, 2026-12-05, Python 3.12, nltk 3.8.1; counts read from the Excel report."
+
+terminal:
+  title: The analyzer on the demo files, no window needed
+  lines:
+    - "$ python ArticleAnalyzer.py"
+    - "Word cloud image saved to: tests/result/word_frequency_demo_article_2026_12_05_11_16.png"
+    - "Excel report saved to: tests/result/word_frequency_demo_article_2026_12_05_11_16.xlsx"
